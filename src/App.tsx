@@ -1,11 +1,11 @@
 import "./App.css";
-import Navigation from "./components/Navigation/Navigation";
+import Portfolio from "./pages/Portfolio";
 
 function App() {
 
   return (
     <div className="app">
-    <Navigation />
+      <Portfolio />
     </div>
   );
 }
