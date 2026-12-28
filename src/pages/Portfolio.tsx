@@ -1,6 +1,7 @@
 import Page from "../components/Page";
 import Navigation from "../components/Navigation/Navigation";
 import Header from "../components/Header";
+import Services from "../components/Services/Services";
 import Section from "../components/Section";
 
 export default function Portfolio() {
@@ -8,9 +9,7 @@ export default function Portfolio() {
     <Page>
       <Navigation />
       <Header />
-      <Section id="about" title="About me">
-        <p>About goes here.</p>
-      </Section>
+      <Services />
       <Section id="projects" title="Projects">
         <p>Projects go here.</p>
       </Section>
