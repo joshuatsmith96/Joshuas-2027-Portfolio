@@ -1,0 +1,123 @@
+/* The square area the ring sits in. Skill cards can be positioned against it. */
+.frame {
+  /* The settings to play with */
+  --ring-width: 5px;
+  --ring-spin: 12s; /* smaller is faster */
+  --glow-blur: 26px;
+  --glow-strength: 0.7; /* 0 is off, 1 is full */
+  --glow-speed: 1; /* 2 is twice as fast, 0.5 is half speed */
+  --push-distance: 22px; /* how far the glow moves away from the cursor */
+  --push-time: 1.4s; /* how slowly it gets there and back */
+  --blue: #5b8cff;
+  --teal: #2fe3cf;
+
+  position: relative;
+  width: min(480px, 85vw); /* 480px, or 85% of the screen on phones */
+  flex-shrink: 0; /* stops a flex row from squeezing it */
+  aspect-ratio: 1;
+  isolation: isolate; /* keeps the glow behind the photo, not the whole page */
+}
+
+/* The glow: two lopsided, blurred shapes behind the photo. They turn in
+   opposite directions and stretch at different speeds, so the outline they
+   make together keeps changing. */
+.frame::before,
+.frame::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  filter: blur(var(--glow-blur));
+  opacity: var(--glow-strength);
+  /* GlowPhoto.tsx sets --push-x and --push-y from the cursor's position. */
+  translate: calc(var(--push-x, 0) * var(--push-distance))
+    calc(var(--push-y, 0) * var(--push-distance));
+  transition: translate var(--push-time) ease-out;
+}
+
+.frame::before {
+  inset: 3% 5% 5% 2%;
+  border-radius: 38% 62% 57% 43% / 44% 36% 64% 56%;
+  background: linear-gradient(120deg, var(--blue) 30%, var(--teal));
+  animation:
+    turn calc(31s / var(--glow-speed)) linear infinite,
+    stretch-a calc(13s / var(--glow-speed)) ease-in-out infinite alternate;
+}
+
+.frame::after {
+  inset: 5% 2% 3% 6%;
+  border-radius: 61% 39% 41% 59% / 52% 63% 37% 48%;
+  background: linear-gradient(300deg, var(--teal) 30%, var(--blue));
+  animation:
+    turn calc(43s / var(--glow-speed)) linear infinite reverse,
+    stretch-b calc(19s / var(--glow-speed)) ease-in-out infinite alternate;
+}
+
+.ring {
+  position: absolute;
+  inset: 7%;
+  box-sizing: border-box;
+  padding: var(--ring-width);
+  border-radius: 50%;
+  isolation: isolate;
+}
+
+/* The sharp ring. Its colors travel around the photo. */
+.ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  /* Starts and ends on the same color, so the loop has no visible seam. */
+  background: conic-gradient(
+    var(--blue),
+    var(--teal),
+    var(--blue),
+    var(--teal),
+    var(--blue)
+  );
+  animation: turn var(--ring-spin) linear infinite;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #14294f; /* shows while the photo loads */
+}
+
+@keyframes turn {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@keyframes stretch-a {
+  from {
+    scale: 0.94 1.07;
+  }
+  to {
+    scale: 1.09 0.95;
+  }
+}
+
+@keyframes stretch-b {
+  from {
+    scale: 1.08 0.93;
+  }
+  to {
+    scale: 0.95 1.06;
+  }
+}
+
+/* Holds still for visitors who have asked their device for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .frame::before,
+  .frame::after,
+  .ring::before {
+    animation: none;
+    translate: none;
+  }
+}

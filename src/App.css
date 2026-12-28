@@ -1,0 +1,9 @@
+.gradient-title-text {
+  letter-spacing: 0px;
+  line-height: normal;
+  background-image: linear-gradient(90deg, #1e58c9 0%, #146aa5 34%, #4db4fe 52%, #005c5c 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
