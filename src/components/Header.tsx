@@ -1,11 +1,12 @@
 import "../App.css";
 import Placeholder from "../assets/placeholder-profile.jpg";
 import { GlowPhoto } from "./GlowPhoto/GlowPhoto";
+import { FloatingSkills } from "../components/FloatingSkills";
 import { DownloadButton } from "./DownloadResumeButton/DownloadButton";
 
 export default function Header() {
   return (
-    <div className="mt-12 flex flex-col-reverse items-center gap-16 px-6 xl:mt-25 xl:flex-row xl:justify-center xl:gap-24">
+    <div className="mt-12 flex flex-col-reverse items-center gap-16 px-6 xl:mt-25 xl:flex-row xl:justify-between xl:gap-24">
       {/* My name, title, and description as well as my resume download and links to socials. */}
       <div className="flex w-full max-w-150 flex-col gap-5">
         <h1 className="text-5xl font-bold sm:text-7xl xl:text-8xl">
@@ -53,7 +54,9 @@ export default function Header() {
       </div>
 
       {/* Profile picture with floating blurbs */}
-      <GlowPhoto src={Placeholder} alt="Josh Smith" />
+      <GlowPhoto src={Placeholder} alt="Josh Smith">
+        <FloatingSkills />
+      </GlowPhoto>
     </div>
   );
 }

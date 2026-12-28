@@ -7,7 +7,7 @@ type PageProps = {
 
 export default function Page({ children }: PageProps) {
   return (
-    <div className="mx-auto w-full max-w-[1600px] py-5 px-20">
+    <div className="mx-auto w-full max-w-[1450px] py-5 px-20">
       {children}
     </div>
   );
