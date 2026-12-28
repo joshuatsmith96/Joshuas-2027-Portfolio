@@ -1,0 +1,58 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 26px;
+  border-radius: 28px;
+  background: linear-gradient(90deg, #5b8cff, #2fe3cf);
+  box-shadow: 0 8px 34px rgba(60, 160, 255, 0.16);
+  color: #04121c;
+  font-weight: 700;
+  line-height: 26px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    translate 0.2s ease-out,
+    box-shadow 0.2s ease-out;
+}
+
+.button:hover {
+  translate: 0 -2px;
+  box-shadow: 0 10px 34px rgba(60, 160, 255, 0.36);
+  color: #04121c; /* keeps a site-wide link hover color from changing it */
+}
+
+.button:active {
+  translate: 0 0;
+}
+
+/* Shows for people using the keyboard, not on a mouse click. */
+.button:focus-visible {
+  outline: 3px solid var(--text, currentColor);
+  outline-offset: 3px;
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+.arrow {
+  transition: translate 0.2s ease-out;
+}
+
+.button:hover .arrow {
+  translate: 0 1.5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .arrow {
+    transition: none;
+  }
+
+  .button:hover,
+  .button:hover .arrow {
+    translate: none;
+  }
+}

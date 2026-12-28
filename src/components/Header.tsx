@@ -1,0 +1,62 @@
+import "../App.css";
+import Placeholder from "../assets/placeholder-profile.jpg";
+import { GlowPhoto } from "./GlowPhoto/GlowPhoto";
+import { FloatingSkills } from "../components/FloatingSkills";
+import { DownloadButton } from "./DownloadResumeButton/DownloadButton";
+
+export default function Header() {
+  return (
+    <div className="mt-12 flex flex-col-reverse items-center gap-16 px-6 xl:mt-25 xl:flex-row xl:justify-between xl:gap-24">
+      {/* My name, title, and description as well as my resume download and links to socials. */}
+      <div className="flex w-full max-w-150 flex-col gap-5">
+        <h1 className="text-5xl font-bold sm:text-7xl xl:text-8xl">
+          Hi, I'm
+          <br />
+          Josh Smith
+        </h1>
+        <h2 className="gradient-title-text text-3xl font-bold sm:text-5xl">
+          Full-stack developer
+        </h2>
+        <p className="text-lg text-gray-600 sm:text-xl dark:text-gray-300">
+          I build internal tools, online stores, and AI features with React,
+          TypeScript, Node.js and SQL. Based in Minnesota.
+        </p>
+        <div className="flex flex-col gap-4 sm:flex-row">
+          <DownloadButton fileName="Josh Smith Resume.pdf" href="/josh-smith-resume.pdf">
+            Download resume
+          </DownloadButton>
+          <a
+            href="#projects"
+            className="flex items-center justify-center rounded-full border border-gray-500 px-8 py-3"
+          >
+            See my work
+          </a>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <p className="font-semibold">Quick Links:</p>
+          <a
+            href="https://github.com/joshuatsmith96"
+            target="_blank"
+            rel="noreferrer"
+            className="text-blue-400 underline"
+          >
+            GitHub
+          </a>
+          <a
+            href="https://www.linkedin.com/in/joshua-s-90680119b"
+            target="_blank"
+            rel="noreferrer"
+            className="text-blue-400 underline"
+          >
+            LinkedIn
+          </a>
+        </div>
+      </div>
+
+      {/* Profile picture with floating blurbs */}
+      <GlowPhoto src={Placeholder} alt="Josh Smith">
+        <FloatingSkills />
+      </GlowPhoto>
+    </div>
+  );
+}
