@@ -3,6 +3,7 @@ import VariableDataExample from '../assets/VariableDataExample.png'
 import Img from '../components/Img';
 import AIFactChecker from "../assets/project-images/AI Fact Checker.png";
 import TrackEImage from "../assets/project-images/Track-E.png";
+import PLMHubImage from "../assets/project-images/PLMHub.png"
 import type { CaseStudyType } from "../types/types";
 
 export const CASE_STUDIES: Record<string, CaseStudyType> = {
@@ -274,6 +275,97 @@ export const CASE_STUDIES: Record<string, CaseStudyType> = {
         skills: ["Clerk (sign-in)"],
       },
       // TODO: add a Hosting group. The repo doesn't say where the app is hosted.
+    ],
+  },
+  plmhub: {
+    name: "Project Lifecycle Hub",
+    intro:
+      "Project Lifecycle Hub is a demo of a product lifecycle management (PLM) system. It gives a team one place to see every project, who leads it and what has to happen next, and it moves each project through five stages from planning to closeout. I designed the database and the interface, then built the React front end and the Express and PostgreSQL back end.",
+    screenshot: <Img src={PLMHubImage} alt="Project Lifecycle Hub overview table listing a project with its type, status and next action"/>,
+    steps: [
+      {
+        title: "Add a project",
+        text: "An admin enters the project's name, lead, department and contact details. The system gives it an ID and sets up all five stages.",
+      },
+      {
+        title: "See the overview",
+        text: "The home page lists every project with its type, status, next required action and start date.",
+      },
+      {
+        title: "Work through the stages",
+        text: "Each project moves through planning, development, testing, deployment and closeout, with notes saved for each stage.",
+      },
+      {
+        title: "Move forward or back",
+        text: "Admins move a project to the next stage when it's ready, or send it back to the previous one if something needs more work.",
+      },
+    ],
+    features: [
+      {
+        title: "Stage timeline",
+        text: "A color-coded timeline shows which stages are complete, which one is active and which are still to come.",
+      },
+      {
+        title: "Project details",
+        text: "Each project has its own page with its lead, department, contacts and next action, all editable from one form.",
+      },
+      {
+        title: "Role-based controls",
+        text: "The interface changes with the user's role. Admins can edit, delete and move projects between stages, while read-only users don't see those controls. The demo uses a sample user in place of a real sign-in.",
+      },
+      {
+        title: "Relational database",
+        text: "Projects, stage definitions and stage records live in separate linked PostgreSQL tables, so every project keeps its own status and notes for each stage.",
+      },
+    ],
+    // CONFIRM: the repo describes what the app does, not why you started it.
+    reason:
+      "I wanted to show how a business process with set stages can work as software: a project moves through a defined path, and what each person can do depends on their role. It was also a chance to plan a project properly, with a database diagram and a Figma design to build from.",
+    // TODO: swap in a screenshot of a project page with the stage timeline.
+    photo: <Img src={PLMHubImage} alt="Project Lifecycle Hub overview table listing a project with its type, status and next action"/>,
+    questions: [
+      {
+        question: "Is there a live demo to view?",
+        answer:
+          "Not right now. The code is public on my GitHub, with setup steps for running it on your own computer.",
+      },
+      {
+        question: "Is it finished?",
+        answer:
+          "No, it's a working demo of the main flow. Creating, editing and deleting projects, moving through stages and saving notes all use the database. The supplier and distributor details are sample data, and sign-in and file attachments aren't built yet.",
+      },
+      {
+        question: "Did you write all the code yourself?",
+        // CONFIRM: add whether you used AI tools, and for what. The repo only shows who committed.
+        answer:
+          "I'm the only contributor, and I built it in small pull requests, one feature at a time. The code is public on my GitHub, so you can look for yourself.",
+      },
+      {
+        question: "What was the hardest part?",
+        // CONFIRM: inferred from the December 11, 2025 commits.
+        answer:
+          "Making stages work in both directions. At first a new project only had its first stage, so there was nothing to move into. I changed project creation to set up all five stages at once, each with its own status. Moving forward or back then became a matter of updating two records.",
+      },
+      {
+        question: "What would you do differently?",
+        // CONFIRM: a real gap in the code, but the choice is yours.
+        answer:
+          "I'd build real accounts first. Roles only change what the interface shows, and the server doesn't check them. In a system people relied on, the server would have to enforce those rules.",
+      },
+    ],
+    stack: [
+      {
+        area: "Front end",
+        skills: ["React", "TypeScript", "Vite", "Material UI"],
+      },
+      {
+        area: "Back end",
+        skills: ["Node.js", "Express", "PostgreSQL"],
+      },
+      {
+        area: "Design",
+        skills: ["Figma", "Lucidchart"],
+      },
     ],
   },
 };
