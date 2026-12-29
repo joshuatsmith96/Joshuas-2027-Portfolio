@@ -1,5 +1,10 @@
-import CartToPressImage from '../components/CaseStudy/CartToPressImage'
-import CartToPressImage2 from '../components/CaseStudy/CartToPressImage2'
+import CartToPressImage from '../assets/project-images/CartToPress.png'
+import VariableDataExample from '../assets/VariableDataExample.png'
+import Img from '../components/Img';
+import CartToPressDemo from "../assets/project-images/carttopress-demo.webp";
+import AIFactChecker from "../assets/project-images/AI Fact Checker.png";
+import PLMHubImage from "../assets/project-images/PLMHub.png";
+import TrackEImage from "../assets/project-images/Track-E.png";
 import type { CaseStudyType } from "../types/types";
 
 export const CASE_STUDIES: Record<string, CaseStudyType> = {
@@ -8,7 +13,7 @@ export const CASE_STUDIES: Record<string, CaseStudyType> = {
     intro:
       "CartToPress is a web-to-print platform for print shops. Each shop gets its own storefronts, where business customers order printed items such as business cards, booklets and signs, personalize them from templates and send them for approval. The shop then runs the work through production, from automatic preflight and imposition to shipping. I designed the product, directed and checked the build, tested it against real print jobs, and run it in production.",
     site: "https://carttopress.com",
-    screenshot: <CartToPressImage />,
+    screenshot: <Img src={CartToPressImage} alt="CartToPress website image"/>,
     steps: [
       {
         title: "Set up the shop",
@@ -47,7 +52,7 @@ export const CASE_STUDIES: Record<string, CaseStudyType> = {
     ],
     reason:
       "I work in printing. Business customers order through web-to-print storefronts, and the tools I used were slow, hard to set up and left prepress checking every file by hand. I wanted a system with simpler tools that does the repetitive checks itself, so shops spend their time printing instead.",
-    photo: <CartToPressImage2 />,
+    photo: <Img src={VariableDataExample} alt="CartToPress website image"/>,
     questions: [
       {
         question: "Is there a live demo to view?",
@@ -87,6 +92,190 @@ export const CASE_STUDIES: Record<string, CaseStudyType> = {
         area: "Hosting",
         skills: ["AWS Lightsail", "Docker", "Caddy", "Amazon S3 (backups)", "Route 53", "GitHub Actions"],
       },
+    ],
+  },
+  aifactchecker: {
+    name: "AI Fact Checker",
+    intro:
+      "AI Fact Checker is a web app that takes a claim and returns a structured breakdown: a verdict, a confidence score, supporting facts grouped by topic and a list of sources. It runs on Google's Gemini 2.5 Flash model. I built the React front end and the small Express server that talks to Gemini, as a proof of concept for adding AI to a full-stack app at no running cost.",
+    site: "https://aifactchecker.joshuasportfolio.org",
+    screenshot: <Img src={AIFactChecker} alt="AI Fact Checker home page with a claim typed into the search box"/>,
+    steps: [
+      {
+        title: "Enter a claim",
+        text: "The user types a statement or question into a single search box.",
+      },
+      {
+        title: "Send it to the server",
+        text: "The front end passes the claim to an Express server, which keeps the Gemini API key out of the browser.",
+      },
+      {
+        title: "Ask Gemini",
+        text: "The server wraps the claim in fact-checking instructions and an example of the exact JSON it wants back, then sends it to Gemini.",
+      },
+      {
+        title: "Read the breakdown",
+        text: "The answer appears as a verdict with a confidence score, expandable groups of facts and links to sources.",
+      },
+    ],
+    features: [
+      {
+        title: "Verdict and confidence",
+        text: "Each result opens with a plain verdict, such as Partially True, next to the model's own confidence as a percentage.",
+      },
+      {
+        title: "Facts grouped by topic",
+        text: "Supporting facts are short standalone statements, sorted into categories that expand one at a time.",
+      },
+      {
+        title: "Structured AI output",
+        text: "The prompt includes a sample response for Gemini to copy. The server strips any code formatting and checks that the reply is valid JSON before the page sees it.",
+      },
+      {
+        title: "Stays on task",
+        text: "Gemini is told to act only as a fact checker. Unrelated or inappropriate questions should come back as an error message instead of a chat reply.",
+      },
+    ],
+    // CONFIRM: based on the goals in the repo's README.
+    reason:
+      "I wanted to learn how to bring AI into a full-stack app without paying for it. Fact checking was a good test, because the answer has to come back as organized data a page can display, not a block of chat text. The project uses Gemini's free tier, so it stays free to run and experiment with.",
+    // TODO: swap in a screenshot of a results page.
+    photo: <Img src={AIFactChecker} alt="AI Fact Checker home page with a claim typed into the search box"/>,
+    questions: [
+      {
+        question: "Is there a live demo to view?",
+        answer:
+          "Yes, and it needs no account. It runs on free-tier services, so the first search can take a while to load.",
+      },
+      {
+        question: "Can I rely on the results?",
+        answer:
+          "Not for anything important. It's a proof of concept, and the answers come from the AI model's own knowledge, so facts and source links can be wrong or out of date. The site says so at the top of the page.",
+      },
+      {
+        question: "Did you write all the code yourself?",
+        // CONFIRM: add whether you used AI tools, and for what. The repo only shows who committed.
+        answer:
+          "I'm the only contributor, and the code is public on my GitHub, so you can look for yourself.",
+      },
+      {
+        question: "What was the hardest part?",
+        // CONFIRM: inferred from how much of the server code deals with this.
+        answer:
+          "Getting the AI to answer in the same shape every time. The page needs a verdict, facts and sources in fixed places, but a language model can phrase its reply any way it likes. Giving it a full example to copy, removing stray formatting and rejecting anything that isn't valid JSON made the replies usable.",
+      },
+      {
+        question: "What would you do differently?",
+        // CONFIRM: a real gap in the code, but the choice is yours.
+        answer:
+          "I'd connect Gemini to live web search. Right now the prompt asks for current, real sources, but the model has no way to look them up. Search results would give each fact a source that people can open and check.",
+      },
+    ],
+    stack: [
+      {
+        area: "Front end",
+        skills: ["React", "TypeScript", "Vite", "Material UI"],
+      },
+      {
+        area: "Back end",
+        skills: ["Node.js", "Express"],
+      },
+      {
+        area: "Services",
+        skills: ["Google Gemini 2.5 Flash (AI)"],
+      },
+      {
+        area: "Hosting",
+        skills: ["Render"],
+      },
+    ],
+  },
+  tracke: {
+    name: "Track-E",
+    intro:
+      "Track-E is a task manager in the style of Trello. People sign in, create a board for each project, and break the work into lists of tasks they can check off. I built the whole app, from the React interface to the Express API, the MongoDB database and the sign-in.",
+    site: "https://track-e.joshuasportfolio.org",
+    screenshot: <Img src={TrackEImage} alt="Track-E board named House Chores with bathroom, bedroom and outdoor lists"/>,
+    steps: [
+      {
+        title: "Sign in",
+        text: "Users create an account with an email and password or continue with Google.",
+      },
+      {
+        title: "Create a board",
+        text: "Each project gets its own board. The home page shows every board with who created it and when it was last edited.",
+      },
+      {
+        title: "Add lists and tasks",
+        text: "Inside a board, users add lists and fill them with tasks.",
+      },
+      {
+        title: "Keep it up to date",
+        text: "Tasks are checked off as they're done. Clicking the name of a list or task edits it on the spot, and every change is saved to the database.",
+      },
+    ],
+    features: [
+      {
+        title: "Private boards",
+        text: "Clerk handles sign-in, and the server verifies the user's token on every board request, so people only see and change boards they belong to.",
+      },
+      {
+        title: "Edit in place",
+        text: "Click a list or task name to change it, press Enter to save or Escape to cancel. If a save fails, the old text comes back.",
+      },
+      {
+        title: "Reusable dashboard",
+        text: "I built the side menu and top bar as a separate component. Its name, logo, colors, links and extra slots are all set in one config file, so it can be dropped into another project.",
+      },
+      {
+        title: "Works on phones",
+        text: "On small screens the side menu becomes a slide-out drawer and the lists stack to full width.",
+      },
+    ],
+    // CONFIRM: the repo describes what the app is, not why you started it.
+    reason:
+      "I wanted to build a complete app on the MERN stack, with real accounts and data that belongs to each user. A lightweight take on Trello was a good fit: the idea is familiar, but it still needs sign-in, permissions and nested data that can be edited at every level.",
+    // TODO: swap in a second screenshot, such as the My Boards page or the mobile menu.
+    photo: <Img src={TrackEImage} alt="Track-E board named House Chores with bathroom, bedroom and outdoor lists"/>,
+    questions: [
+      {
+        question: "Is there a live demo to view?",
+        answer:
+          "Yes. Create a free account or sign in with Google to make your own boards. The server sleeps when nobody is using it, so the first load can take 30 seconds or more.",
+      },
+      {
+        question: "Did you write all the code yourself?",
+        // CONFIRM: add whether you used AI tools, and for what. The repo only shows who committed.
+        answer:
+          "I'm the only contributor, and I built it in small pull requests, one feature at a time. The code is public on my GitHub, so you can look for yourself.",
+      },
+      {
+        question: "What was the hardest part?",
+        // CONFIRM: inferred from a run of CORS and allowed-URL commits on November 3, 2025.
+        answer:
+          "Getting the front end and back end to trust each other once they were deployed. They live at different addresses, so the server has to allow the site for both browser requests and sign-in tokens, and even a stray slash at the end of a URL breaks it. I moved the list of allowed addresses into one environment variable that both checks read.",
+      },
+      {
+        question: "What would you do differently?",
+        // CONFIRM: real gaps in the code, but the choice is yours.
+        answer:
+          "I'd add drag and drop and shared boards. The database already stores an order for every list and task, and a list of members for every board, but the interface doesn't use either one yet.",
+      },
+    ],
+    stack: [
+      {
+        area: "Front end",
+        skills: ["React", "TypeScript", "Vite", "Material UI", "Framer Motion"],
+      },
+      {
+        area: "Back end",
+        skills: ["Node.js", "Express", "MongoDB", "Mongoose"],
+      },
+      {
+        area: "Services",
+        skills: ["Clerk (sign-in)"],
+      },
+      // TODO: add a Hosting group. The repo doesn't say where the app is hosted.
     ],
   },
 };
