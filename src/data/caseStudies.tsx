@@ -1,9 +1,7 @@
 import CartToPressImage from '../assets/project-images/CartToPress.png'
 import VariableDataExample from '../assets/VariableDataExample.png'
 import Img from '../components/Img';
-import CartToPressDemo from "../assets/project-images/carttopress-demo.webp";
 import AIFactChecker from "../assets/project-images/AI Fact Checker.png";
-import PLMHubImage from "../assets/project-images/PLMHub.png";
 import TrackEImage from "../assets/project-images/Track-E.png";
 import type { CaseStudyType } from "../types/types";
 
