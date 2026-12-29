@@ -66,6 +66,6 @@ export const PROJECTS: ProjectType[] = [
         className="size-full object-cover object-top-left"
       />
     ),
-    caseStudy: "carttopress",
+    caseStudy: "plmhub",
   },
 ];
