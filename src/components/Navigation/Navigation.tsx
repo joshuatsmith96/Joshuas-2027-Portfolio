@@ -1,13 +1,10 @@
 import { useLayoutEffect, useRef } from "react";
+import { Link } from "react-router";
+import { GITHUB_URL, LINKS } from "./links";
+import PhoneMenu from "./PhoneMenu";
 import { ThemeToggle } from "./ThemeToggle";
 import { useActiveSection } from "./useActiveSection";
 
-// Each id matches the id of a <Section> in Portfolio.tsx, in page order.
-const LINKS = [
-  { id: "about", label: "About" },
-  { id: "projects", label: "Projects" },
-  { id: "experience", label: "Experience" },
-];
 const SECTION_IDS = LINKS.map((link) => link.id);
 
 export default function Navigation() {
@@ -39,12 +36,12 @@ export default function Navigation() {
   return (
     <nav
       aria-label="Main"
-      className="sticky top-4 z-20 flex flex-row items-center justify-between rounded-full border border-gray-900/10 bg-white/75 px-5 py-2 backdrop-blur-md dark:border-white/10 dark:bg-[#0f1522]/75"
+      className="sticky top-4 z-20 mx-4 flex sm:mx-0 flex-row items-center justify-between rounded-full border border-gray-900/10 bg-white/75 px-5 py-2 backdrop-blur-md dark:border-white/10 dark:bg-[#0f1522]/75"
     >
-      <a href="#top" className="text-xl font-semibold">
+      <Link to="/" className="font-logo text-lg">
         Josh Smith
-      </a>
-      <ul ref={listRef} className="relative flex flex-row max-sm:hidden">
+      </Link>
+      <ul ref={listRef} className="relative flex flex-row max-lg:hidden">
         <li
           ref={indicatorRef}
           aria-hidden="true"
@@ -52,18 +49,18 @@ export default function Navigation() {
         />
         {LINKS.map((link) => (
           <li key={link.id}>
-            <a
-              href={`#${link.id}`}
+            <Link
+              to={`/#${link.id}`}
               aria-current={activeId === link.id ? "location" : undefined}
               className="relative block rounded-full px-4 py-1.5"
             >
               {link.label}
-            </a>
+            </Link>
           </li>
         ))}
         <li>
           <a
-            href="https://github.com/joshuatsmith96"
+            href={GITHUB_URL}
             target="_blank"
             rel="noreferrer"
             className="relative block rounded-full px-4 py-1.5"
@@ -72,7 +69,16 @@ export default function Navigation() {
           </a>
         </li>
       </ul>
-      <ThemeToggle />
+      <div className="flex items-center gap-3">
+        <ThemeToggle />
+        <a
+          href="#contact"
+          className="rounded-full bg-[#04121c] px-5 py-2 font-semibold text-white max-lg:hidden dark:bg-white dark:text-[#04121c]"
+        >
+          Contact me
+        </a>
+        <PhoneMenu />
+      </div>
     </nav>
   );
 }

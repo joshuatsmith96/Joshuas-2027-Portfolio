@@ -31,13 +31,13 @@ const SERVICES: Service[] = [
       "I build the store your customers see and the tools your staff use to keep it up to date.",
     result: "30 minutes to 30 seconds",
     proof:
-      "Finding ways to cut time on repetitive tasks. I helped create a way to batch-upload products instead of doin one at at time using storefront APIs.",
+      "to add a product at Midwest Veterinary Supply. I created a way to batch upload multiple products all at once, saving us hours of work a week.",
   },
 ];
 
 export default function Services() {
   return (
-    <section id="about" aria-labelledby="about-title" className="px-6 py-24 mt-20">
+    <section id="about" aria-labelledby="about-title" className="px-6 py-24">
       <div className="mb-10 grid gap-5 lg:grid-cols-2 lg:items-end lg:gap-14">
         <h2
           id="about-title"

@@ -1,12 +1,12 @@
 import "../App.css";
 import Placeholder from "../assets/placeholder-profile.jpg";
 import { GlowPhoto } from "./GlowPhoto/GlowPhoto";
-import { FloatingSkills } from "../components/FloatingSkills";
+import { FloatingSkills } from "./FloatingSkills/FloatingSkills";
 import { DownloadButton } from "./DownloadResumeButton/DownloadButton";
 
 export default function Header() {
   return (
-    <div className="mt-12 flex flex-col-reverse items-center gap-16 px-6 xl:mt-25 xl:flex-row xl:justify-between xl:gap-24">
+    <div className="mt-12 flex flex-col items-center gap-16 px-6 xl:mt-25 xl:flex-row xl:justify-between xl:gap-24">
       {/* My name, title, and description as well as my resume download and links to socials. */}
       <div className="flex w-full max-w-150 flex-col gap-5">
         <h1 className="text-5xl font-bold sm:text-7xl xl:text-8xl">
@@ -18,8 +18,8 @@ export default function Header() {
           Full-stack developer
         </h2>
         <p className="text-lg text-gray-600 sm:text-xl dark:text-gray-300">
-          I build internal tools, online stores, and AI features with React,
-          TypeScript, Node.js and SQL. Based in Minnesota.
+          I solve everyday work problems with internal tools and online stores,
+          built in React, TypeScript, Node.js and SQL. Based in Minnesota.
         </p>
         <div className="flex flex-col gap-4 sm:flex-row">
           <DownloadButton fileName="Josh Smith Resume.pdf" href="/josh-smith-resume.pdf">
@@ -38,7 +38,7 @@ export default function Header() {
             href="https://github.com/joshuatsmith96"
             target="_blank"
             rel="noreferrer"
-            className="text-blue-400 underline"
+            className="font-semibold text-[#0b6f69] underline underline-offset-4 hover:no-underline dark:text-[#8fe9e0]"
           >
             GitHub
           </a>
@@ -46,9 +46,15 @@ export default function Header() {
             href="https://www.linkedin.com/in/joshua-s-90680119b"
             target="_blank"
             rel="noreferrer"
-            className="text-blue-400 underline"
+            className="font-semibold text-[#0b6f69] underline underline-offset-4 hover:no-underline dark:text-[#8fe9e0]"
           >
             LinkedIn
+          </a>
+          <a
+            href="mailto:joshuatsmith0li@gmail.com"
+            className="font-semibold text-[#0b6f69] underline underline-offset-4 hover:no-underline dark:text-[#8fe9e0]"
+          >
+            Email
           </a>
         </div>
       </div>

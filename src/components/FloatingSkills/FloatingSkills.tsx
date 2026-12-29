@@ -3,9 +3,9 @@ import { useEffect, useRef } from "react";
 // x and y are the resting spot, as a percentage of the photo's square.
 const SKILLS = [
   { title: "Front end", detail: "React, TypeScript", x: 8, y: 16 },
-  { title: "Back end", detail: "Node.js, PostgreSQL", x: 10, y: 92 },
+  { title: "Cloud", detail: "AWS, Docker", x: 90, y: 10 },
+  { title: "Back end", detail: "Node.js, SQL", x: 10, y: 92 },
   { title: "Design", detail: "Figma, Adobe", x: 92, y: 86 },
-  { title: "AI Development", detail: "OpenAI, Ollama (Qwen3 and Apertus)", x: 90, y: 10 },
 ];
 
 // The settings to play with. Distances are in pixels.

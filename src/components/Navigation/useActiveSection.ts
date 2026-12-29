@@ -21,7 +21,7 @@ export function useActiveSection(ids: readonly string[]): string | null {
       // A short last section may never reach the line, so the page's end counts too.
       const page = document.documentElement;
       const atBottom = window.scrollY + window.innerHeight >= page.scrollHeight - 2;
-      if (atBottom && window.scrollY > 0) current = ids[ids.length - 1];
+      if (atBottom && current) current = ids[ids.length - 1];
 
       setActiveId(current);
     }

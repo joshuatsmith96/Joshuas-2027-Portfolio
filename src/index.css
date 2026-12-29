@@ -2,6 +2,11 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  --font-sans: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-logo: "Unbounded", "Sora", sans-serif;
+}
+
 html { color-scheme: light; }
 html.dark { color-scheme: dark; }
 
@@ -12,6 +17,10 @@ html {
 html,
 body {
   overflow-x: clip; /* lets the skill cards float off without a sideways scroll */
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
 }
 
 @media (prefers-reduced-motion: no-preference) {

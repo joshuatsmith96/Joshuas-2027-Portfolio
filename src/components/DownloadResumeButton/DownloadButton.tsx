@@ -11,7 +11,7 @@ type DownloadButtonProps = {
 
 export function DownloadButton({ href, fileName, children }: DownloadButtonProps) {
   return (
-    <a className={`${styles.button}`} href={href} download={fileName}>
+    <a className={styles.button} href={href} download={fileName}>
       {children}
       <svg
         className={styles.icon}
