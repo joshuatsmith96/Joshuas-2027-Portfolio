@@ -3,7 +3,7 @@ import Section from "../Section";
 
 export default function Experience() {
   return (
-    <Section id="experience" title="Experience">
+    <Section id="experience" title="Relevant Experience">
       <ul className="rounded-2xl border border-[#d5deed] bg-white px-5 py-1.5 sm:px-8 dark:border-[#22304a] dark:bg-[#0f1522]">
         {JOBS.map(({ company, dates, role, summary }) => (
           <li

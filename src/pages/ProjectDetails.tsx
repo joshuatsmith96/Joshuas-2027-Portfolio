@@ -18,7 +18,7 @@ export default function ProjectDetails() {
   return (
     <>
       <header className="px-6 pt-14 pb-12">
-        <div className="mb-10 grid gap-x-14 gap-y-5 lg:grid-cols-2 lg:items-end">
+        <div className="mb-10 grid gap-x-14 gap-y-5 lg:grid-cols-2 lg:items-end flex flex-row justify-between">
           <div>
             <Link
               to="/#projects"
@@ -30,8 +30,7 @@ export default function ProjectDetails() {
               {study.name}
             </h1>
           </div>
-          <div className="flex flex-col items-start gap-5">
-            <p className={`text-lg ${SOFT_TEXT}`}>{study.intro}</p>
+          <div className="flex flex-col items-end">
             {study.site && (
               <a
                 href={study.site}
@@ -48,6 +47,10 @@ export default function ProjectDetails() {
           <div className="overflow-hidden rounded-[1.25rem]">{study.screenshot}</div>
         </div>
       </header>
+
+      <Section id="what-it-is" title="What is it?">
+        <p className={`text-lg ${SOFT_TEXT}`}>{study.intro}</p>
+      </Section>
 
       <Section id="how-it-works" title="How it works, step by step">
         <ol className="grid gap-x-6 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">

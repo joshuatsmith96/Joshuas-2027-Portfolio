@@ -17,7 +17,7 @@ export const PROJECTS: ProjectType[] = [
         className="size-full object-cover object-top-left"
       />
     ),
-    caseStudy: "example",
+    caseStudy: "carttopress",
     site: "https://carttopress.com",
   }
 ];

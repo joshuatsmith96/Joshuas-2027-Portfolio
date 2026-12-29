@@ -58,16 +58,6 @@ export default function Navigation() {
             </Link>
           </li>
         ))}
-        <li>
-          <a
-            href={GITHUB_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="relative block rounded-full px-4 py-1.5"
-          >
-            GitHub
-          </a>
-        </li>
       </ul>
       <div className="flex items-center gap-3">
         <ThemeToggle />
@@ -77,6 +67,14 @@ export default function Navigation() {
         >
           Contact me
         </a>
+        <a
+            href={GITHUB_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="relative block rounded-full px-4 py-1.5 border border-gray-300 hover:bg-gray-100"
+          >
+            GitHub
+          </a>
         <PhoneMenu />
       </div>
     </nav>

@@ -1,80 +1,91 @@
-import ExamplePhoto from "../components/CaseStudy/ExamplePhoto";
-import ExampleScreenshot from "../components/CaseStudy/ExampleScreenshot";
+import CartToPressImage from '../components/CaseStudy/CartToPressImage'
+import CartToPressImage2 from '../components/CaseStudy/CartToPressImage2'
 import type { CaseStudyType } from "../types/types";
 
 export const CASE_STUDIES: Record<string, CaseStudyType> = {
-  example: {
-    name: "Project name",
+  carttopress: {
+    name: "CartToPress",
     intro:
-      "Example intro: a booking app for a community garden. Neighbors pick a plot, sign up for shifts and share tools. Use two or three sentences to say what it does, who it helps and what your part was.",
-    site: "https://example.com",
-    screenshot: <ExampleScreenshot />,
+      "CartToPress is a web-to-print platform for print shops. Each shop gets its own storefronts, where business customers order printed items such as business cards, booklets and signs, personalize them from templates and send them for approval. The shop then runs the work through production, from automatic preflight and imposition to shipping. I designed the product, directed and checked the build, tested it against real print jobs, and run it in production.",
+    site: "https://carttopress.com",
+    screenshot: <CartToPressImage />,
     steps: [
       {
-        title: "Pick a plot",
-        text: "Example step: a neighbor opens the garden map and taps a free plot.",
+        title: "Set up the shop",
+        text: "The print shop adds its products, prices, presses and production tickets, then builds a branded storefront for each business customer.",
       },
       {
-        title: "Book",
-        text: "Example step: they choose a season and confirm by email.",
+        title: "Customers order",
+        text: "Customers fill in a template or upload their own PDF, preview the finished proof and check out with a card or on account.",
       },
       {
-        title: "Plan",
-        text: "Example step: the app suggests what to plant each month.",
+        title: "Approve",
+        text: "Orders that need sign-off go to the customer's approvers, with reminder emails when an order waits too long.",
       },
       {
-        title: "Share",
-        text: "Example step: extra vegetables go on a list the whole garden can see.",
+        title: "Produce and ship",
+        text: "Each order becomes a job ticket with a preflight report and an imposed press sheet. The shop moves it through printing, finishing and shipping, and the customer follows along.",
       },
     ],
     features: [
       {
-        title: "Feature one",
-        text: "Example: a map of every plot, with its size, how much sun it gets and who looks after it.",
+        title: "Personalized templates",
+        text: "Customers type their details into a template, such as a name, title and phone number, and see a print-ready PDF proof before they order. Batch orders take a spreadsheet of names.",
       },
       {
-        title: "Feature two",
-        text: "Example: reminders when a plot needs water.",
+        title: "Automatic preflight",
+        text: "Uploaded PDFs are checked against the product's ticket for size, bleed, colours, fonts and image resolution, so prepress staff only look at files with problems.",
       },
       {
-        title: "Feature three",
-        text: "Example: a shift calendar volunteers can edit themselves.",
+        title: "Imposition",
+        text: "Pages are laid out on the press sheet automatically: step and repeat, n-up, cut and stack, and saddle-stitched booklets with creep. Crop, fold and registration marks and colour bars are optional.",
       },
       {
-        title: "Feature four",
-        text: "Example: a sign-out list for shared tools.",
+        title: "Shop management",
+        text: "Approvals, cost centres, stock, shipping methods, sales tax through Stripe Tax, order cancellations and refunds, staff permissions and English and Spanish, with many shops on one platform.",
       },
     ],
     reason:
-      "Example: the garden kept its sign-up sheet on paper, and two people often ended up with the same plot.",
-    photo: <ExamplePhoto />,
+      "I work in printing. Business customers order through web-to-print storefronts, and the tools I used were slow, hard to set up and left prepress checking every file by hand. I wanted a system with simpler tools that does the repetitive checks itself, so shops spend their time printing instead.",
+    photo: <CartToPressImage2 />,
     questions: [
+      {
+        question: "Is there a live demo to view?",
+        answer:
+          "Absolutely! Send me an email and I will happily create demo credentials for you.",
+      },
       {
         question: "Did you write all the code yourself?",
         answer:
-          "Example answer: say which parts you wrote, which parts you had help with and who or what helped. If you used AI tools, name them, list what they did and explain how you checked the work. Link to the code if it is public, so people can look for themselves.",
+          "The application structure and intial build was created by me, while AI was used to test, fix bugs, streamline, and enhance what was already built. The variable data program has been a work in progress for the better part of a couple years.",
       },
       {
         question: "What was the hardest part?",
         answer:
-          "Example answer: one problem, what you tried first and what worked.",
+          "Getting imposition right. My first business card sheets looked fine but had lost their bleed, because the system treated the card's flat size as if it already included the bleed. Fixing it meant working through how flat size, finished size, bleed and a PDF's trim box relate. Then I researched which printer's marks every job needs and which are only for some presses. Now each piece keeps its full bleed, the sheet carries proper trim boxes, and the optional marks are settings instead of guesses.",
       },
       {
         question: "What would you do differently?",
         answer:
-          "Example answer: one change you would make if you started again.",
+          "I'd test with real customer files from the first day. Several problems only showed up when I ran actual print jobs through the system, and catching them earlier would have saved rework.",
       },
     ],
     stack: [
       {
         area: "Front end",
-        skills: ["Framework", "Language", "Build tool", "Styling"],
+        skills: ["React", "TypeScript", "Vite", "Tailwind CSS"],
       },
-      { area: "Back end", skills: ["Runtime", "Server", "Database"] },
-      { area: "Services", skills: ["Email", "Maps", "Payments"] },
+      {
+        area: "Back end",
+        skills: ["Node.js", "Express", "PostgreSQL", "pdf-lib", "Poppler"],
+      },
+      {
+        area: "Services",
+        skills: ["Stripe (payments, subscriptions, tax)", "Amazon SES (email)"],
+      },
       {
         area: "Hosting",
-        skills: ["Host", "Containers", "Web server", "Storage", "Deployment"],
+        skills: ["AWS Lightsail", "Docker", "Caddy", "Amazon S3 (backups)", "Route 53", "GitHub Actions"],
       },
     ],
   },
