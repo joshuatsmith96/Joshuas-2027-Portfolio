@@ -29,9 +29,9 @@ const SERVICES: Service[] = [
     title: "Make your online store faster to run",
     description:
       "I build the store your customers see and the tools your staff use to keep it up to date.",
-    result: "3 min to 30 seconds",
+    result: "30 minutes to 30 seconds",
     proof:
-      "to add a product at Midwest Veterinary Supply, where staff added 20 to 30 on a busy day.",
+      "Finding ways to cut time on repetitive tasks. I helped create a way to batch-upload products instead of doin one at at time using storefront APIs.",
   },
 ];
 
