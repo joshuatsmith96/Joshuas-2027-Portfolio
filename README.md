@@ -2,6 +2,8 @@
 
 My personal portfolio website. It shows my projects, skills and work experience, with a detail page for featured projects and light and dark themes.
 
+Visit the live site here: [https://joshuasportfolio.org/](https://joshuasportfolio.org/)
+
 ## Built with
 
 - React
