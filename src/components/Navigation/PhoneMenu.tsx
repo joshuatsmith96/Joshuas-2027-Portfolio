@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { Menu, X } from "lucide-react";
 import { Link } from "react-router";
+import Logo from "../Logo/Logo";
 import { GITHUB_URL, LINKS } from "./links";
 
 const ROW_STYLE =
@@ -27,8 +28,8 @@ export default function PhoneMenu() {
         className="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-[#f6f5fd] bg-[radial-gradient(circle_at_90%_100%,rgba(47,118,255,0.18),transparent_60%)] px-6 py-4 text-gray-900 dark:bg-[#070a12] dark:bg-[radial-gradient(circle_at_90%_100%,rgba(47,118,255,0.36),transparent_60%)] dark:text-gray-100"
       >
         <div className="mb-3 flex items-center justify-between">
-          <Link to="/" onClick={close} className="font-logo text-lg">
-            Josh Smith
+          <Link to="/" onClick={close}>
+            <Logo />
           </Link>
           <button
             type="button"

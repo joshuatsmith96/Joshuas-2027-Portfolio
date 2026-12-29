@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import { Link } from "react-router";
+import Logo from "../Logo/Logo";
 import { GITHUB_URL, LINKS } from "./links";
 import PhoneMenu from "./PhoneMenu";
 import { ThemeToggle } from "./ThemeToggle";
@@ -38,8 +39,8 @@ export default function Navigation() {
       aria-label="Main"
       className="sticky top-4 z-20 mx-4 flex sm:mx-0 flex-row items-center justify-between rounded-full border border-gray-900/10 bg-white/75 px-5 py-2 backdrop-blur-md dark:border-white/10 dark:bg-[#0f1522]/75"
     >
-      <Link to="/" className="font-logo text-lg">
-        Josh Smith
+      <Link to="/">
+        <Logo />
       </Link>
       <ul ref={listRef} className="relative flex flex-row max-lg:hidden">
         <li
