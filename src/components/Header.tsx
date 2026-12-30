@@ -3,6 +3,7 @@ import Me from "../assets/me.png"
 import { GlowPhoto } from "./GlowPhoto/GlowPhoto";
 import { FloatingSkills } from "./FloatingSkills/FloatingSkills";
 import { DownloadButton } from "./DownloadResumeButton/DownloadButton";
+import Resume from '../assets/Josh Smith Resume.pdf'
 
 export default function Header() {
   return (
@@ -22,7 +23,7 @@ export default function Header() {
           built in React, TypeScript, Node.js and SQL. Based in Minnesota.
         </p>
         <div className="flex flex-col gap-4 sm:flex-row">
-          <DownloadButton fileName="Josh Smith Resume.pdf" href="/josh-smith-resume.pdf">
+          <DownloadButton fileName="Josh Smith Resume.pdf" href={Resume}>
             Download resume
           </DownloadButton>
           <a
