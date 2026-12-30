@@ -1,5 +1,5 @@
 import "../App.css";
-import Placeholder from "../assets/placeholder-profile.jpg";
+import Me from "../assets/me.png"
 import { GlowPhoto } from "./GlowPhoto/GlowPhoto";
 import { FloatingSkills } from "./FloatingSkills/FloatingSkills";
 import { DownloadButton } from "./DownloadResumeButton/DownloadButton";
@@ -60,7 +60,7 @@ export default function Header() {
       </div>
 
       {/* Profile picture with floating blurbs */}
-      <GlowPhoto src={Placeholder} alt="Josh Smith">
+      <GlowPhoto src={Me} alt="Josh Smith">
         <FloatingSkills />
       </GlowPhoto>
     </div>

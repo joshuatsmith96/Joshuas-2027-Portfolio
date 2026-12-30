@@ -85,7 +85,7 @@
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
-  background: #14294f; /* shows while the photo loads */
+  background: white; /* shows while the photo loads */
 }
 
 @keyframes turn {

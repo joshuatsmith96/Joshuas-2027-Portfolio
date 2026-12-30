@@ -1,4 +1,4 @@
-import DeskPhoto from "../../assets/placeholder-desk.svg";
+import DeskPhoto from "../../assets/me-at-computer.webp";
 
 const STRENGTHS = [
   {
