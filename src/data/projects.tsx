@@ -41,7 +41,7 @@ export const PROJECTS: ProjectType[] = [
     title: "AI Fact Checker",
     description:
       "A fact-checking system that utilizes OpenAI's API to fact check prompts.",
-    tags: ["React", "Node.js", "TypeScript", "PostgreSQL"],
+    tags: ["React", "Node.js", "TypeScript", "PostgreSQL", "OpenAI"],
     picture: (
       <img
         src={AIFactChecker}
@@ -57,7 +57,7 @@ export const PROJECTS: ProjectType[] = [
     title: "Project Lifecycle Management (PLM) Hub",
     description:
       "A system for project lifecycle management.",
-    tags: ["React", "Node.js", "TypeScript", "PostgreSQL", "OpenAI"],
+    tags: ["React", "Node.js", "TypeScript", "PostgreSQL"],
     picture: (
       <img
         src={PLMHubImage}
